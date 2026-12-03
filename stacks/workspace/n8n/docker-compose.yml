@@ -1,3 +1,27 @@
-# There are 2 scenario for n8n
-# 1. Easy scenario: Use this when you want to use simple n8n structure without using https.
-# 2. Complex scenario: Use this when you want to use complex n8n structure with using https.
+services:
+  n8n:
+    build: .
+    container_name: n8n
+    environment:
+      - N8N_HOST=n8n.YOUR_DOMAIN
+      - N8N_PORT=5678
+      - N8N_SECURE_COOKIE=true
+      - N8N_PROTOCOL=https
+      - TZ=Asia/Tbilisi
+      - WEBHOOK_URL=https://n8n.YOUR_DOMAIN/
+      - N8N_ENABLE_EXECUTE_COMMAND=true
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - NODES_EXCLUDE=[]
+    volumes:
+      - /mnt/data/docker/volumes/n8n/data:/home/node/.n8n
+      - /opt/stacks:/opt/stacks:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 5678:5678
+    restart: unless-stopped
+    networks:
+      - proxy-nw
+
+networks:
+  proxy-nw:
+    external: true
