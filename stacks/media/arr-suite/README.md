@@ -8,7 +8,7 @@ This guide outlines the configuration of a fully automated, hardware-accelerated
 - [The Foundation: Folder Structure](#the-foundation-folder-structure)
 - [The Docker Stack](#the-docker-stack)
 - [Critical Service Configuration](#critical-service-configuration)
-  - [Prowlarr \& FlareSolverr (Bypassing Cloudflare)](#prowlarr--flaresolverr-bypassing-cloudflare)
+  - [Prowlarr \& Indexers](#prowlarr--indexers)
   - [Jellyfin Playback \& Transcoding](#jellyfin-playback--transcoding)
 - [The Automation Loop: Connecting Services](#the-automation-loop-connecting-services)
   - [Syncing Indexers (Prowlarr to Sonarr/Radarr)](#syncing-indexers-prowlarr-to-sonarrradarr)
@@ -114,24 +114,22 @@ networks:
 
 ## Critical Service Configuration
 
-### Prowlarr & FlareSolverr (Bypassing Cloudflare)
+### Prowlarr & Indexers
 
-Many public indexers are protected by Cloudflare’s "Under Attack" mode. FlareSolverr acts as a proxy to solve these challenges.
+Prowlarr is the single place where indexers are configured. It syncs them to Sonarr and Radarr, so the same details never have to be entered twice.
 
 - Access Prowlarr at `http://<IP>:9696`.
+- Go to **Settings > Indexers > Add Indexer** and pick from the built-in definitions.
+
+BitTorrent is a transport, and plenty of material is distributed that way on purpose: Linux ISOs, the [Internet Archive](https://archive.org/details/feature_films), the [Blender Foundation open movies](https://studio.blender.org/films/). Prowlarr ships definitions for hundreds of indexers, both Usenet and torrent. Which of them are appropriate depends on what you hold the rights to and on the law where you live, so this guide documents the wiring and leaves the choice of sources to you.
+
+**FlareSolverr** is a headless browser that answers the anti-bot challenges some indexers put in front of Prowlarr. It is only worth configuring if an indexer you have added actually needs it.
+
 - Go to **Settings > Indexers > Add Proxy > FlareSolverr**.
 - **Host:** `http://flaresolverr:8191`.
 - **Tag:** Create a tag named `flare`.
 
-Apply the `flare` tag to indexers to route them through the solver:
-
-| Indexer Name | Type   | Best For...               | Tag Required |
-| ------------ | ------ | ------------------------- | ------------ |
-| 1337x        | Public | General Movies and TV     | `flare`      |
-| Nyaa.si      | Public | High-Quality Anime        | `flare`      |
-| EZTV         | Public | Standard TV Show releases | None         |
-| YTS          | Public | Small file size Movies    | None         |
-| LimeTorrents | Public | General backup            | `flare`      |
+Apply the `flare` tag to the indexers that require the proxy. Untagged indexers connect directly.
 
 ### Jellyfin Playback & Transcoding
 
