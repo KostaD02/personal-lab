@@ -1,5 +1,5 @@
 services:
-  postgres:
+  kan-db:
     image: postgres:15
     container_name: kan-db
     environment:
@@ -17,19 +17,19 @@ services:
       - proxy-nw
     restart: unless-stopped
 
-  migrate:
+  kan-migrate:
     image: ghcr.io/kanbn/kan-migrate:latest
     container_name: kan-migrate
     environment:
       - POSTGRES_URL=${POSTGRES_URL}
     depends_on:
-      postgres:
+      kan-db:
         condition: service_healthy
     networks:
       - proxy-nw
     restart: "no"
 
-  web:
+  kan-web:
     image: ghcr.io/kanbn/kan:latest
     container_name: kan-web
     ports:
@@ -40,7 +40,7 @@ services:
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
       - NEXT_PUBLIC_ALLOW_CREDENTIALS=${NEXT_PUBLIC_ALLOW_CREDENTIALS}
     depends_on:
-      migrate:
+      kan-migrate:
         condition: service_completed_successfully
     networks:
       - proxy-nw

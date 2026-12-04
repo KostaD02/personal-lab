@@ -1,5 +1,5 @@
 services:
-  tunnel:
+  cloudflared-tunnel:
     container_name: cloudflared-tunnel
     image: cloudflare/cloudflared:latest
     restart: unless-stopped

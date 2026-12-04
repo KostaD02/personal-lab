@@ -1,4 +1,4 @@
-<h1> 02. Server Life Cycle </h1>
+<h1>0.2 Server Life Cycle</h1>
 
 This guide covers how to configure the server to ensure it remains operational 24/7.
 It includes hardware-level power recovery, kernel-level stability via GRUB,

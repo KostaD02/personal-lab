@@ -1,4 +1,4 @@
-<h1>03. Storage Configuration</h1>
+<h1>0.3 Storage Configuration</h1>
 
 This guide covers the identification, partitioning, formatting, and persistent mounting of secondary storage drives. It ensures that data volumes remain available across reboots, providing a dedicated space for Docker volumes, backups, and large datasets at `/mnt/data`.
 

@@ -7,6 +7,7 @@ services:
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - TZ=Asia/Tbilisi
+      - GENERIC_TIMEZONE=Asia/Tbilisi
       - WEBHOOK_URL=http://192.168.1.22:5678/
     volumes:
       - /mnt/data/docker/volumes/n8n/data:/home/node/.n8n

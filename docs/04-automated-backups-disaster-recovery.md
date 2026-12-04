@@ -1,4 +1,4 @@
-<h1> 0.4 Automated Backups & Disaster Recovery</h1>
+<h1>0.4 Automated Backups & Disaster Recovery</h1>
 
 This guide implements a backup strategy that is **verified by restore**, not by exit code. It combines **engine-level database dumps**, **SQLite online snapshots**, and **hardlinked rsync sets** on a **separate physical disk**, scheduled by **systemd**. Every run either produces a complete set and promotes it to `latest`, or moves itself aside as `FAILED_*` so a half backup can never be mistaken for a real one.
 

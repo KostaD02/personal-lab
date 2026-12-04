@@ -1,4 +1,4 @@
-<h1> 01. Arch Linux Installation </h1>
+<h1>0.1 Arch Linux Installation</h1>
 
 This guide covers the clean installation of Arch Linux on the primary drive, preparing it for a Docker-heavy workload.
 
@@ -75,7 +75,35 @@ Before touching the server, you need to flash the Arch ISO to a USB drive (2GB m
 
 ### For Linux Users:
 
-TBD
+1. Download the Arch Linux ISO from the [official website](https://archlinux.org/download/#bittorrent-download).
+2. Insert a USB drive (minimum 2GB).
+3. Find the device name:
+
+```bash
+lsblk -o NAME,SIZE,MODEL,MOUNTPOINTS
+```
+
+Look for the entry matching your drive's size, for example `sdb`. We want the whole disk, not a partition on it.
+
+4. Unmount it, most desktops mount a USB drive automatically:
+
+```bash
+sudo umount /dev/sdb*
+```
+
+5. Write the image:
+
+```bash
+sudo dd if=archlinux-x86_64.iso of=/dev/sdb bs=4M status=progress oflag=sync
+```
+
+6. Wait for the command to return on its own. `oflag=sync` means the write is finished when the prompt comes back, so the drive is safe to pull.
+
+> [!CAUTION]
+> **The Device Rule:** `of=` must be the whole disk (`/dev/sdb`), never a partition (`/dev/sdb1`), and `dd` does not ask for confirmation. Run `lsblk` once more and read the name back before you press enter, because a wrong value overwrites that disk instead.
+
+> [!NOTE]
+> We do not partition or format the drive first. The Arch ISO is a hybrid image, so `dd` writes a bootable layout straight to the raw device. That is the same thing DD mode does in Rufus.
 
 ## Starting the Installation
 
