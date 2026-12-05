@@ -3,6 +3,7 @@
 Self-hosted workflow automation. This stack answers on HTTPS from outside the network. The tunnel that makes it work is covered in [0.7 Remote Access with Cloudflare Tunnel](../../../docs/07-remote-access-cloudflare-tunnel.md).
 
 - [Setup](#setup)
+- [LAN Only Alternative](#lan-only-alternative)
 - [The Custom Image](#the-custom-image)
 - [Public URL](#public-url)
 - [Timezones](#timezones)
@@ -23,6 +24,15 @@ Then add the ingress rule for this stack to the tunnel:
 - hostname: n8n.YOUR_DOMAIN
   service: http://n8n:5678
 ```
+
+## LAN Only Alternative
+
+[`docker-compose-easy.yml`](docker-compose-easy.yml) is the same stack without the tunnel. It serves plain HTTP on the server address, so there is no domain and no TLS.
+
+I do not run this one. It is here if you want n8n on the LAN first and a domain later.
+
+> [!CAUTION]
+> **The Cookie Trap:** n8n only sends its auth cookie over a secure connection. On plain HTTP the login silently fails, so you also need `N8N_SECURE_COOKIE=false`. Set it on a LAN-only instance and nowhere else, because the session cookie then travels in clear text.
 
 ## The Custom Image
 

@@ -7,7 +7,7 @@ Read them in order. Each one assumes the previous is done.
 | # | Guide | What it covers |
 | - | ----- | -------------- |
 | 0.1 | [Arch Linux Installation](./01-arch-installation.md) | Flashing the install media and a clean Arch install, ready for a Docker-heavy workload. |
-| 0.2 | [Server Life Cycle](./02-server-lifecylce.md) | Keeping the machine up 24/7: power recovery, no sleep, a responsive network interface. |
+| 0.2 | [Server Life Cycle](./02-server-lifecycle.md) | Keeping the machine up 24/7: power recovery, no sleep, a responsive network interface. |
 | 0.3 | [Storage Configuration](./03-storage-configuration.md) | Partitioning, formatting and mounting the secondary drives at `/mnt/data`. |
 | 0.4 | [Automated Backups & Disaster Recovery](./04-automated-backups-disaster-recovery.md) | Engine-level dumps, SQLite snapshots and hardlinked rsync sets, scheduled by systemd. |
 | 0.5 | [Docker Configuration](./05-docker-configuration.md) | Installing and tuning the engine, and the directory layout every stack expects. |

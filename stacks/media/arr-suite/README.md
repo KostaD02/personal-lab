@@ -28,89 +28,9 @@ sudo chown -R 1000:1000 /mnt/data/media /mnt/data/docker/volumes
 
 ## The Docker Stack
 
-Place this in your media stack directory. This configuration uses a shared network for internal service communication and passes through the host GPU device for transcoding.
+The full stack lives in [`docker-compose.yml`](docker-compose.yml) next to this file. It uses a shared network for internal service communication and passes the host GPU device through for transcoding.
 
-```yaml
-services:
-  prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
-    container_name: prowlarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-    volumes:
-      - /mnt/data/docker/volumes/prowlarr/config:/config
-    ports:
-      - 9696:9696
-    networks:
-      - proxy-nw
-    restart: unless-stopped
-
-  sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
-    container_name: sonarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-    volumes:
-      - /mnt/data/docker/volumes/sonarr/config:/config
-      - /mnt/data/media:/data
-    ports:
-      - 8989:8989
-    networks:
-      - proxy-nw
-    restart: unless-stopped
-
-  radarr:
-    image: lscr.io/linuxserver/radarr:latest
-    container_name: radarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-    volumes:
-      - /mnt/data/docker/volumes/radarr/config:/config
-      - /mnt/data/media:/data
-    ports:
-      - 7878:7878
-    networks:
-      - proxy-nw
-    restart: unless-stopped
-
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    environment:
-      - LOG_LEVEL=info
-      - TZ=Asia/Tbilisi
-    networks:
-      - proxy-nw
-    restart: unless-stopped
-
-  jellyfin:
-    image: lscr.io/linuxserver/jellyfin:latest
-    container_name: jellyfin
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-    volumes:
-      - /mnt/data/docker/volumes/jellyfin/config:/config
-      - /mnt/data/media:/data
-    ports:
-      - 8096:8096
-    devices:
-      - /dev/dri:/dev/dri # Pass-through for Hardware Acceleration
-    networks:
-      - proxy-nw
-    restart: unless-stopped
-
-networks:
-  proxy-nw:
-    external: true
-```
+Five services: **Prowlarr** manages indexers, **Sonarr** and **Radarr** are the managers, **FlareSolverr** handles anti-bot challenges, and **Jellyfin** serves the library.
 
 ## Critical Service Configuration
 
@@ -160,7 +80,7 @@ For the "Brains" (Sonarr/Radarr) to work with the "Downloader" (qBittorrent) and
 ### Connecting the Downloader (Sonarr/Radarr to qBittorrent)
 
 1. In Sonarr and Radarr, go to **Settings > Download Clients > + (Add) > qBittorrent**.
-2. **Host:** Use your server IP (e.g., `192.168.1.22`) or the Docker service name `qbittorrent`.
+2. **Host:** Use your server IP (e.g., `YOUR_SERVER_IP`) or the Docker service name `qbittorrent`.
 3. **Port:** Use the Web UI port (usually `8080` or `8090`).
 4. **Username** and **Password**: Use the username and password you set in the qBittorrent stack.
 5. **Category:** Set this to `tv` for Sonarr and `movies` for Radarr. This ensures files land in the correct subfolders for automatic importing.
