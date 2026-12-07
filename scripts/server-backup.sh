@@ -11,14 +11,14 @@ set -uo pipefail
 
 BACKUP_ROOT="/var/backups/server"
 LOG="/var/log/server-backup.log"
-VOLUMES="/mnt/data/docker/volumes"
+VOLUMES="/mnt/data/appdata"
 MEDIA="/mnt/data/media"
 KEEP=8
 KEEP_FAILED=2
 MIN_FREE_GB=60
 
 TARGETS=(
-  "volumes:/mnt/data/docker/volumes"
+  "volumes:/mnt/data/appdata"
   "stacks:/opt/stacks"
   "home:/home/kostad"
   "etc:/etc"

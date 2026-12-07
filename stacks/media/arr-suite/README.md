@@ -21,9 +21,9 @@ Before touching Docker, you must establish a consistent path mapping. This preve
 
 ```bash
 sudo mkdir -p /mnt/data/media/{downloads/{tv,movies},tv,movies}
-sudo mkdir -p /mnt/data/docker/volumes/{sonarr,radarr,prowlarr,jellyfin}/config
+sudo mkdir -p /mnt/data/appdata/{sonarr,radarr,prowlarr,jellyfin}/config
 
-sudo chown -R 1000:1000 /mnt/data/media /mnt/data/docker/volumes
+sudo chown -R 1000:1000 /mnt/data/media /mnt/data/appdata/{sonarr,radarr,prowlarr,jellyfin}
 ```
 
 ## The Docker Stack

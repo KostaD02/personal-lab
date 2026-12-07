@@ -9,7 +9,7 @@ services:
       - PASSWORD=PUT_YOUR_PASSWORD_HERE
       - DEFAULT_WORKSPACE=/opt/stacks
     volumes:
-      - /mnt/data/docker/volumes/code-server/config:/config
+      - /mnt/data/appdata/code-server/config:/config
       - /opt/stacks:/opt/stacks
       - /var/run/docker.sock:/var/run/docker.sock
     ports:

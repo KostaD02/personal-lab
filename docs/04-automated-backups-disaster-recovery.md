@@ -91,14 +91,14 @@ set -uo pipefail
 
 BACKUP_ROOT="/var/backups/server"
 LOG="/var/log/server-backup.log"
-VOLUMES="/mnt/data/docker/volumes"
+VOLUMES="/mnt/data/appdata"
 MEDIA="/mnt/data/media"
 KEEP=8
 KEEP_FAILED=2
 MIN_FREE_GB=60
 
 TARGETS=(
-  "volumes:/mnt/data/docker/volumes"
+  "volumes:/mnt/data/appdata"
   "stacks:/opt/stacks"
   "home:/home/kostad"
   "etc:/etc"
@@ -489,7 +489,7 @@ Snapshots live under `_db/sqlite/` with the path flattened (`/` becomes `__`). C
 ```bash
 ls /var/backups/server/latest/_db/sqlite/
 sqlite3 /var/backups/server/latest/_db/sqlite/vaultwarden__db.sqlite3 .dump > /tmp/snap.sql
-sqlite3 /mnt/data/docker/volumes/vaultwarden/db.sqlite3 .dump > /tmp/live.sql
+sqlite3 /mnt/data/appdata/vaultwarden/db.sqlite3 .dump > /tmp/live.sql
 diff /tmp/snap.sql /tmp/live.sql && echo "SNAPSHOT OK"
 ```
 
@@ -529,8 +529,8 @@ Stop the container, copy the snapshot over the live file, remove stale sidecars,
 ```bash
 cd /opt/stacks/utility/vaultwarden
 docker compose stop
-sudo cp /var/backups/server/latest/_db/sqlite/vaultwarden__db.sqlite3 /mnt/data/docker/volumes/vaultwarden/db.sqlite3
-sudo rm -f /mnt/data/docker/volumes/vaultwarden/db.sqlite3-wal /mnt/data/docker/volumes/vaultwarden/db.sqlite3-shm
+sudo cp /var/backups/server/latest/_db/sqlite/vaultwarden__db.sqlite3 /mnt/data/appdata/vaultwarden/db.sqlite3
+sudo rm -f /mnt/data/appdata/vaultwarden/db.sqlite3-wal /mnt/data/appdata/vaultwarden/db.sqlite3-shm
 docker compose start
 ```
 
@@ -541,7 +541,7 @@ For everything that is not a database (configs, uploads, the Immich library):
 ```bash
 cd /opt/stacks/media/immich
 docker compose stop
-sudo rsync -aHAX --delete /var/backups/server/latest/volumes/immich/ /mnt/data/docker/volumes/immich/
+sudo rsync -aHAX --delete /var/backups/server/latest/volumes/immich/ /mnt/data/appdata/immich/
 docker compose start
 ```
 

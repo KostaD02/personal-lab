@@ -11,7 +11,7 @@ services:
       - DOMAIN=https://YOUR_DOMAIN
       - DATABASE_URL=/data/vaultwarden.db
     volumes:
-      - /mnt/data/docker/volumes/vaultwarden:/data
+      - /mnt/data/appdata/vaultwarden:/data
     networks:
       - proxy-nw
 

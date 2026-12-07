@@ -19,7 +19,7 @@ Read them in order. Each one assumes the previous is done.
 These hold across every guide and every stack:
 
 - Stacks live in `/opt/stacks/<category>/<app>/`, one folder per app.
-- Data lives in `/mnt/data/docker/volumes/<app>/`, never inside the stack folder. Deleting a stack does not take its data with it.
+- Data lives in `/mnt/data/appdata/<app>/`, never inside the stack folder and never inside Docker's own `/mnt/data/docker`. Deleting a stack does not take its data with it.
 - Anything that has to be reachable joins the external `proxy-nw` network.
 - Service names carry their app as a prefix, so nothing collides when the stacks are combined.
 

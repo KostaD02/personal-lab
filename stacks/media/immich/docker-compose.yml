@@ -25,7 +25,7 @@ services:
     container_name: immich_machine_learning
     image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
     volumes:
-      - /mnt/data/docker/volumes/immich/model-cache:/cache
+      - /mnt/data/appdata/immich/model-cache:/cache
     env_file:
       - .env
     restart: always

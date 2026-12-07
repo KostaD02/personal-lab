@@ -10,7 +10,7 @@ services:
       - GENERIC_TIMEZONE=Asia/Tbilisi
       - WEBHOOK_URL=http://YOUR_SERVER_IP:5678/
     volumes:
-      - /mnt/data/docker/volumes/n8n/data:/home/node/.n8n
+      - /mnt/data/appdata/n8n/data:/home/node/.n8n
       - /opt/stacks:/opt/stacks:ro
     ports:
       - 5678:5678

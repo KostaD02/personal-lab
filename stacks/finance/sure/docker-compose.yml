@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - /mnt/data/docker/volumes/sure/db:/var/lib/postgresql/data
+      - /mnt/data/appdata/sure/db:/var/lib/postgresql/data
 
   sure-redis:
     image: redis:7-alpine
@@ -29,7 +29,7 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - /mnt/data/docker/volumes/sure/redis:/data
+      - /mnt/data/appdata/sure/redis:/data
 
   sure-web:
     image: ghcr.io/we-promise/sure:stable
@@ -58,7 +58,7 @@ services:
       NEXTAUTH_URL: https://finance.konstantinedatunishvili.com
       TZ: Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/sure/storage:/rails/storage
+      - /mnt/data/appdata/sure/storage:/rails/storage
 
   sure-worker:
     image: ghcr.io/we-promise/sure:stable
@@ -83,7 +83,7 @@ services:
       SECRET_KEY_BASE: YOUR_SECRET_KEY_HEX_STRING_64
       TZ: Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/sure/storage:/rails/storage
+      - /mnt/data/appdata/sure/storage:/rails/storage
 
 networks:
   proxy-nw:

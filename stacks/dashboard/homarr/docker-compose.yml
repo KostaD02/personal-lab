@@ -4,7 +4,7 @@ services:
     image: ghcr.io/homarr-labs/homarr:latest
     restart: unless-stopped
     volumes:
-      - /mnt/data/docker/volumes/homarr:/appdata
+      - /mnt/data/appdata/homarr:/appdata
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - SECRET_ENCRYPTION_KEY=REPLACE_WITH_YOUR_OWN_KEY

@@ -42,7 +42,7 @@ services:
     image: ghcr.io/homarr-labs/homarr:latest
     restart: unless-stopped
     volumes:
-      - /mnt/data/docker/volumes/homarr:/appdata
+      - /mnt/data/appdata/homarr:/appdata
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - SECRET_ENCRYPTION_KEY=REPLACE_WITH_YOUR_OWN_KEY
@@ -60,7 +60,7 @@ networks:
 > The `SECRET_ENCRYPTION_KEY` is a randomly generated string of 64 characters.
 > You can generate one using the `openssl rand -hex 32` command.
 
-- Volumes: `/mnt/data/docker/volumes/homarr:/appdata` - This is where Homarr stores its configuration and data. It specifically stores the data on my second drive. I would recommend to store the data on a separate drive if you have one. To configure storage you can read [03-storage-configuration.md](03-storage-configuration.md).
+- Volumes: `/mnt/data/appdata/homarr:/appdata` - This is where Homarr stores its configuration and data. It specifically stores the data on my second drive. I would recommend to store the data on a separate drive if you have one. To configure storage you can read [03-storage-configuration.md](03-storage-configuration.md).
 - Networks: `proxy-nw` - This is an external network that Homarr uses to communicate with other services.
 - Ports: `7575:7575` - This maps port `7575` on the host to port `7575` in the container. You can change this if you want to.
 
@@ -102,7 +102,7 @@ services:
     image: danielszabo99/microbin:latest
     restart: unless-stopped
     volumes:
-      - /mnt/data/docker/volumes/microbin:/app/microbin_data
+      - /mnt/data/appdata/microbin:/app/microbin_data
     ports:
       - "8000:8080"
     networks:

@@ -7,7 +7,7 @@ services:
       - PGID=1000
       - TZ=Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/prowlarr/config:/config
+      - /mnt/data/appdata/prowlarr/config:/config
     ports:
       - 9696:9696
     networks:
@@ -22,7 +22,7 @@ services:
       - PGID=1000
       - TZ=Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/sonarr/config:/config
+      - /mnt/data/appdata/sonarr/config:/config
       - /mnt/data/media:/data
     ports:
       - 8989:8989
@@ -38,7 +38,7 @@ services:
       - PGID=1000
       - TZ=Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/radarr/config:/config
+      - /mnt/data/appdata/radarr/config:/config
       - /mnt/data/media:/data
     ports:
       - 7878:7878
@@ -64,7 +64,7 @@ services:
       - PGID=1000
       - TZ=Asia/Tbilisi
     volumes:
-      - /mnt/data/docker/volumes/jellyfin/config:/config
+      - /mnt/data/appdata/jellyfin/config:/config
       - /mnt/data/media:/data
     ports:
       - 8096:8096
