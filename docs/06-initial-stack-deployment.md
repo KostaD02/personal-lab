@@ -102,7 +102,7 @@ services:
     image: danielszabo99/microbin:latest
     restart: unless-stopped
     volumes:
-      - /mnt/data/docker/volumes/microbin:/app/data
+      - /mnt/data/docker/volumes/microbin:/app/microbin_data
     ports:
       - "8000:8080"
     networks:
