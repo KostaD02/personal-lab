@@ -2,17 +2,18 @@
 
 These are the guides I wrote while building the server. They go from an empty drive to a running lab you can reach from outside.
 
-Read them in order. Each one assumes the previous is done.
+The guides now live on my blog as the [self-hosting series](https://konstantinedatunishvili.com/tags/self-host). The files in this folder only point there. Read them in order, each one assumes the previous is done.
 
-| # | Guide | What it covers |
-| - | ----- | -------------- |
-| 0.1 | [Arch Linux Installation](./01-arch-installation.md) | Flashing the install media and a clean Arch install, ready for a Docker-heavy workload. |
-| 0.2 | [Server Life Cycle](./02-server-lifecycle.md) | Keeping the machine up 24/7: power recovery, no sleep, a responsive network interface. |
-| 0.3 | [Storage Configuration](./03-storage-configuration.md) | Partitioning, formatting and mounting the secondary drives at `/mnt/data`. |
-| 0.4 | [Automated Backups & Disaster Recovery](./04-automated-backups-disaster-recovery.md) | Engine-level dumps, SQLite snapshots and hardlinked rsync sets, scheduled by systemd. |
-| 0.5 | [Docker Configuration](./05-docker-configuration.md) | Installing and tuning the engine, and the directory layout every stack expects. |
-| 0.6 | [Initial Stack Deployment](./06-initial-stack-deployment.md) | Deploying the first two services and checking the setup end to end. |
-| 0.7 | [Remote Access with Cloudflare Tunnel](./07-remote-access-cloudflare-tunnel.md) | Exposing a service over HTTPS without forwarding a port. |
+| Part | Article | What it covers |
+| ---- | ------- | -------------- |
+| 1 | [What is self-hosting and why I run my own server](https://konstantinedatunishvili.com/blog/what-is-self-hosting/) | What self-hosting is, what it costs and whether it is for you. |
+| 2 | [How to install Arch Linux for a home server](https://konstantinedatunishvili.com/blog/install-arch-linux-home-server/) | Flashing the install media and a clean Arch install, ready for a Docker-heavy workload. |
+| 3 | [How to keep a home server running 24/7](https://konstantinedatunishvili.com/blog/keep-home-server-running/) | Keeping the machine up 24/7: power recovery, no sleep, a responsive network interface. |
+| 4 | [How to add storage that survives a reboot](https://konstantinedatunishvili.com/blog/home-server-storage/) | Partitioning, formatting and mounting the secondary drive at `/mnt/data`. |
+| 5 | [How to configure Docker for a home server](https://konstantinedatunishvili.com/blog/docker-home-server-setup/) | Tuning the engine, and the directory layout every stack expects. |
+| 6 | [How to deploy your first self-hosted services](https://konstantinedatunishvili.com/blog/first-self-hosted-services/) | Deploying the first two services and checking the setup end to end. |
+| 7 | [How to expose a self-hosted service without opening a port](https://konstantinedatunishvili.com/blog/cloudflare-tunnel-home-server/) | Exposing a service over HTTPS with a Cloudflare Tunnel, without forwarding a port. |
+| 8 | [How to back up a home server and test the restore](https://konstantinedatunishvili.com/blog/home-server-backups/) | Engine-level dumps, SQLite snapshots and hardlinked rsync sets, scheduled by systemd. |
 
 ## Conventions
 

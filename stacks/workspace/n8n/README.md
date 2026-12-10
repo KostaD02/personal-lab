@@ -1,6 +1,6 @@
 <h1> n8n </h1>
 
-Self-hosted workflow automation. This stack answers on HTTPS from outside the network. The tunnel that makes it work is covered in [0.7 Remote Access with Cloudflare Tunnel](../../../docs/07-remote-access-cloudflare-tunnel.md).
+Self-hosted workflow automation. This stack answers on HTTPS from outside the network. The tunnel that makes it work is covered in [How to expose a self-hosted service without opening a port](https://konstantinedatunishvili.com/blog/cloudflare-tunnel-home-server/).
 
 - [Setup](#setup)
 - [LAN Only Alternative](#lan-only-alternative)
@@ -67,6 +67,6 @@ This instance is deliberately permissive. The combination below means **anyone w
 That is the point, it lets our workflows manage the server itself, but it raises the stakes of the login page a long way.
 
 > [!CAUTION]
-> **The Thin Barrier:** the tunnel publishes this instance, so put a Cloudflare Access policy in front of the hostname. See [Locking It Down](../../../docs/07-remote-access-cloudflare-tunnel.md#locking-it-down).
+> **The Thin Barrier:** the tunnel publishes this instance, so put a Cloudflare Access policy in front of the hostname. See [Locking it down](https://konstantinedatunishvili.com/blog/cloudflare-tunnel-home-server/#locking-it-down).
 
 Have fun!

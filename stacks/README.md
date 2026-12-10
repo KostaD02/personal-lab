@@ -40,7 +40,7 @@ This directory contains the Docker Compose files for the services I use in my pe
 
 ## Network
 
-- [Cloudflare Tunnel](network/cloudflare/docker-compose.yml) ([guide](../docs/07-remote-access-cloudflare-tunnel.md))
+- [Cloudflare Tunnel](network/cloudflare/docker-compose.yml) ([guide](https://konstantinedatunishvili.com/blog/cloudflare-tunnel-home-server/))
 
 ## Tools
 
