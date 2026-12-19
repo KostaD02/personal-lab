@@ -14,6 +14,8 @@ The guides now live on my blog as the [self-hosting series](https://konstantined
 | 6 | [How to deploy your first self-hosted services](https://konstantinedatunishvili.com/blog/first-self-hosted-services/) | Deploying the first two services and checking the setup end to end. |
 | 7 | [How to expose a self-hosted service without opening a port](https://konstantinedatunishvili.com/blog/cloudflare-tunnel-home-server/) | Exposing a service over HTTPS with a Cloudflare Tunnel, without forwarding a port. |
 | 8 | [How to back up a home server and test the restore](https://konstantinedatunishvili.com/blog/home-server-backups/) | Engine-level dumps, SQLite snapshots and hardlinked rsync sets, scheduled by systemd. |
+| 9 | [How to monitor and maintain a home server](https://konstantinedatunishvili.com/blog/monitor-maintain-home-server/) | Glances, healthchecks, logs and a simple update and cleanup routine. |
+| 10 | [How to keep secrets out of your Docker Compose files](https://konstantinedatunishvili.com/blog/docker-compose-env-file/) | Moving keys, tokens and personal values out of the Compose files into `.env`. |
 
 ## Conventions
 
@@ -22,10 +24,11 @@ These hold across every guide and every stack:
 - Stacks live in `/opt/stacks/<category>/<app>/`, one folder per app.
 - Data lives in `/mnt/data/appdata/<app>/`, never inside the stack folder and never inside Docker's own `/mnt/data/docker`. Deleting a stack does not take its data with it.
 - Anything that has to be reachable joins the external `proxy-nw` network.
+- Secrets and personal values live in a `.env` file next to the Compose file. Git only gets the `.env.example`.
 - Service names carry their app as a prefix, so nothing collides when the stacks are combined.
 
 > [!NOTE]
-> Values like `YOUR_DOMAIN`, `YOUR_TUNNEL_ID` or `YOUR_ACCESS_TOKEN` are placeholders. Replace them locally and keep the real ones out of git.
+> Values like `YOUR_DOMAIN`, `YOUR_TUNNEL_ID` or `YOUR_ACCESS_TOKEN` are placeholders. Most of them are in the `.env.example` of a stack. The real ones go in its `.env`, which git ignores.
 
 ## Stacks
 

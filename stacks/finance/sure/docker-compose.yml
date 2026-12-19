@@ -6,9 +6,9 @@ services:
     networks:
       - proxy-nw
     environment:
-      POSTGRES_USER: sure_user
-      POSTGRES_PASSWORD: YOUR_PASSWORD
-      POSTGRES_DB: sure_production
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ${POSTGRES_DB}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -50,13 +50,13 @@ services:
       RAILS_ASSUME_SSL: "false"
       DB_HOST: sure-db
       DB_PORT: 5432
-      POSTGRES_USER: sure_user
-      POSTGRES_PASSWORD: YOUR_PASSWORD
-      POSTGRES_DB: sure_production
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ${POSTGRES_DB}
       REDIS_URL: redis://sure-redis:6379/1
-      SECRET_KEY_BASE: YOUR_SECRET_KEY_HEX_STRING_64
-      NEXTAUTH_URL: https://finance.konstantinedatunishvili.com
-      TZ: Asia/Tbilisi
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set it in .env}
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      TZ: ${TZ}
     volumes:
       - /mnt/data/appdata/sure/storage:/rails/storage
 
@@ -76,12 +76,12 @@ services:
       SELF_HOSTED: "true"
       DB_HOST: sure-db
       DB_PORT: 5432
-      POSTGRES_USER: sure_user
-      POSTGRES_PASSWORD: YOUR_PASSWORD
-      POSTGRES_DB: sure_production
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ${POSTGRES_DB}
       REDIS_URL: redis://sure-redis:6379/1
-      SECRET_KEY_BASE: YOUR_SECRET_KEY_HEX_STRING_64
-      TZ: Asia/Tbilisi
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set it in .env}
+      TZ: ${TZ}
     volumes:
       - /mnt/data/appdata/sure/storage:/rails/storage
 

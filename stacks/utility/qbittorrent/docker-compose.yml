@@ -3,15 +3,15 @@ services:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-      - WEBUI_PORT=8090
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - WEBUI_PORT=${WEBUI_PORT}
     volumes:
       - /mnt/data/appdata/qbittorrent/config:/config
       - /mnt/data/downloads:/downloads
     ports:
-      - "8090:8090"
+      - "${WEBUI_PORT}:${WEBUI_PORT}"
       - "6881:6881"
       - "6881:6881/udp"
     networks:

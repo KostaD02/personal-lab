@@ -27,7 +27,7 @@ Then add the ingress rule for this stack to the tunnel:
 
 ## LAN Only Alternative
 
-[`docker-compose-easy.yml`](docker-compose-easy.yml) is the same stack without the tunnel. It serves plain HTTP on the server address, so there is no domain and no TLS.
+[`docker-compose-easy.yml`](docker-compose-easy.yml) is the same stack without the tunnel. It serves plain HTTP on the server address, so there is no domain and no TLS. For this one, set `N8N_HOST` in `.env` to the address of the server.
 
 I do not run this one. It is here if you want n8n on the LAN first and a domain later.
 

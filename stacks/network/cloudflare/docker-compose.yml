@@ -6,7 +6,7 @@ services:
     user: root
     volumes:
       - ./config.yml:/etc/cloudflared/config.yml:ro
-    command: tunnel --config /etc/cloudflared/config.yml run --token YOUR_ACCESS_TOKEN
+    command: tunnel --config /etc/cloudflared/config.yml run --token ${TUNNEL_TOKEN:?set it in .env}
     networks:
       - proxy-nw
 

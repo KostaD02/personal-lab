@@ -6,9 +6,9 @@ services:
     ports:
       - "8080:80"
     environment:
-      - TZ=Asia/Tbilisi
-      - SIGNUPS_ALLOWED=true # Set to false AFTER you create your account
-      - DOMAIN=https://YOUR_DOMAIN
+      - TZ=${TZ}
+      - SIGNUPS_ALLOWED=${SIGNUPS_ALLOWED}
+      - DOMAIN=${DOMAIN}
       - DATABASE_URL=/data/vaultwarden.db
     volumes:
       - /mnt/data/appdata/vaultwarden:/data

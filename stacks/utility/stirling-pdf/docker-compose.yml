@@ -9,7 +9,7 @@ services:
       - /mnt/data/appdata/stirling-pdf/customFiles:/customFiles
     environment:
       - DOCKER_ENABLE_SECURITY=false
-      - TZ=Asia/Tbilisi
+      - TZ=${TZ}
     networks:
       - proxy-nw
     restart: unless-stopped

@@ -12,7 +12,7 @@ services:
       - "/:/rootfs:ro"
     environment:
       - GLANCES_OPT=-w
-      - TZ=Asia/Tbilisi
+      - TZ=${TZ}
       - PYTHONPYCACHEPREFIX=/tmp/py_caches
     tmpfs:
       - /tmp

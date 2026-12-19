@@ -10,7 +10,7 @@ services:
     volumes:
       - /mnt/data/appdata/notediscovery/data:/app/data
     environment:
-      - TZ=Asia/Tbilisi
+      - TZ=${TZ}
 
 networks:
   proxy-nw:

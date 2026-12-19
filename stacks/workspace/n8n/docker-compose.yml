@@ -3,12 +3,12 @@ services:
     build: .
     container_name: n8n
     environment:
-      - N8N_HOST=n8n.YOUR_DOMAIN
+      - N8N_HOST=${N8N_HOST}
       - N8N_PORT=5678
       - N8N_SECURE_COOKIE=true
       - N8N_PROTOCOL=https
-      - TZ=Asia/Tbilisi
-      - WEBHOOK_URL=https://n8n.YOUR_DOMAIN/
+      - TZ=${TZ}
+      - WEBHOOK_URL=https://${N8N_HOST}/
       - N8N_ENABLE_EXECUTE_COMMAND=true
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       - NODES_EXCLUDE=[]

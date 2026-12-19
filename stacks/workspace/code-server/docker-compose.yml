@@ -3,10 +3,10 @@ services:
     image: lscr.io/linuxserver/code-server:latest
     container_name: code-server
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Asia/Tbilisi
-      - PASSWORD=PUT_YOUR_PASSWORD_HERE
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - PASSWORD=${PASSWORD:?set it in .env}
       - DEFAULT_WORKSPACE=/opt/stacks
     volumes:
       - /mnt/data/appdata/code-server/config:/config

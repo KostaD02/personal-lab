@@ -7,6 +7,7 @@ This directory contains the Docker Compose files for the services I use in my pe
 > [!NOTE]
 > These are the stacks I run. Take whichever ones you want, the layout is the part worth copying.
 
+- [Configuration](#configuration)
 - [Dashboard](#dashboard)
 - [Finance](#finance)
 - [Gaming](#gaming)
@@ -16,6 +17,16 @@ This directory contains the Docker Compose files for the services I use in my pe
 - [Tools](#tools)
 - [Utility](#utility)
 - [Workspace](#workspace)
+
+## Configuration
+
+Secrets and personal values are not in the Compose files. A stack that needs them has a `.env.example` next to its `docker-compose.yml`. Copy it and fill in your own values before the first start:
+
+```bash
+cp .env.example .env
+```
+
+Git ignores `.env`, so the real values stay on the server. The guide is [How to keep secrets out of your Docker Compose files](https://konstantinedatunishvili.com/blog/docker-compose-env-file/).
 
 ## Dashboard
 
