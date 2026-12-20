@@ -17,7 +17,11 @@ const MARKER = "<!-- automatic action from YOUR_LOGIN -->";
 const STATUS = "<!-- review status -->"; // marks the "Picked up for review" note, which no agent should answer
 const TIMEOUT = { review: 1800 };
 const TOOLS = { review: "Bash,Read,Grep,Glob,Agent,Skill" };
-const TOKENS = { your_login: "GH_TOKEN_PERSONAL", your_org: "GH_TOKEN_ORG" };
+// ? Pairs of strings on purpose: an owner with a hyphen is not a valid bare key
+const TOKENS = Object.fromEntries([
+  ["your_login", "GH_TOKEN_PERSONAL"],
+  ["your_org", "GH_TOKEN_ORG"],
+]);
 const TABLE = fs
   .readFileSync(path.join(__dirname, ".jobs-table-id"), "utf8")
   .trim();
