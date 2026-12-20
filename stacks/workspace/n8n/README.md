@@ -16,6 +16,7 @@ Create the network and the data directory:
 ```bash
 docker network create proxy-nw
 sudo mkdir -p /mnt/data/appdata/n8n/data
+sudo chown -R 1000:1000 /mnt/data/appdata/n8n
 ```
 
 Then add the ingress rule for this stack to the tunnel:

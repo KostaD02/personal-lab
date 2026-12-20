@@ -16,6 +16,8 @@ The guides now live on my blog as the [self-hosting series](https://konstantined
 | 8 | [How to back up a home server and test the restore](https://konstantinedatunishvili.com/blog/home-server-backups/) | Engine-level dumps, SQLite snapshots and hardlinked rsync sets, scheduled by systemd. |
 | 9 | [How to monitor and maintain a home server](https://konstantinedatunishvili.com/blog/monitor-maintain-home-server/) | Glances, healthchecks, logs and a simple update and cleanup routine. |
 | 10 | [How to keep secrets out of your Docker Compose files](https://konstantinedatunishvili.com/blog/docker-compose-env-file/) | Moving keys, tokens and personal values out of the Compose files into `.env`. |
+| 11 | [How to self-host n8n on a home server](https://konstantinedatunishvili.com/blog/n8n-home-server-setup/) | n8n with the Docker client inside, published through the tunnel, with one open path for webhooks. |
+| 12 | [How to set up an automatic pull request reviewer with n8n](https://konstantinedatunishvili.com/blog/n8n-auto-pr-review/) | A GitHub webhook, an n8n workflow and Claude Code that leaves a first review for a person to check. |
 
 ## Conventions
 

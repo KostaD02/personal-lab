@@ -1,0 +1,291 @@
+{
+  "name": "PR review",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "CHANGE-ME-to-a-long-random-string",
+        "options": {}
+      },
+      "name": "GitHub webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const LOGIN = 'your_login';\nconst h = $input.first().json.headers || {};\nconst b = $input.first().json.body || {};\nconst skip = (reason) => [{ json: { skip: true, reason } }];\nconst ev = h['x-github-event'];\nif (ev === 'ping') return skip('ping from GitHub');\nconst repo = String(b.repository?.name || ''), owner = String(b.repository?.owner?.login || '');\nif (!/^[A-Za-z0-9._-]{1,100}$/.test(repo) || !/^[A-Za-z0-9-]{1,39}$/.test(owner)) return skip(`no repository in ${ev}`);\nconst out = (kind, number, extra = {}) => Number.isInteger(number) && number > 0 ? [{ json: { skip: false, kind, owner, repo, full: `${owner}/${repo}`, number, ...extra } }] : skip('bad number');\nconst who = (u, at, id) => ({ author: String(u?.login || ''), bot: u?.type === 'Bot', createdAt: String(at || ''), commentId: String(id || '') });\nif (ev === 'pull_request') {\n  const pr = b.pull_request || {};\n  // the (re-)request review button; a closed PR goes through too, the runner answers it\n  if (b.action === 'review_requested') {\n    if (String(b.requested_reviewer?.login || '').toLowerCase() !== LOGIN) return skip('review requested from someone else');\n    if (b.sender?.type === 'Bot') return skip('review requested by a bot');\n    return out('review', Number(pr.number), { ...who(b.sender, pr.updated_at), requested: true });\n  }\n  if (!['opened', 'reopened', 'ready_for_review', 'synchronize'].includes(b.action)) return skip(`pull_request ${b.action}`);\n  if (pr.draft || pr.state !== 'open') return skip('draft or closed PR');\n  return out('review', Number(pr.number));\n}\nreturn skip(`event ${ev} ${b.action || ''} is not a pull request event`);\n"
+      },
+      "name": "Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a3c",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "Known event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "review_repos"
+        },
+        "returnAll": true,
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "repo",
+              "condition": "eq",
+              "keyValue": "={{ $json.full }}"
+            }
+          ]
+        }
+      },
+      "name": "Repo row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('Route').first().json;\nconst row = $input.first().json || {};\nconst skip = (reason) => [{ json: { skip: true, reason, kind: r.kind, full: r.full, number: r.number } }];\nif (!row.repo) return skip(`${r.full} is not in review_repos`);\nif (row[r.kind] !== true) return skip(`${r.kind} is off for ${r.full}`);\nconst args = [r.kind, r.full, String(r.number)];\nif (r.kind === 'develop') {\n  const label = String(row.issue_label || '').trim() || 'autodev';\n  if (!(r.labels || []).includes(label)) return skip(`issue has no \"${label}\" label`);\n}\nif (r.kind === 'followup' || r.requested) {\n  if (!/^[A-Za-z0-9-]{1,39}$/.test(r.author) || !/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$/.test(r.createdAt)) return skip('bad author or timestamp');\n  args.push(r.author, r.createdAt, /^\\d+$/.test(r.commentId) ? r.commentId : '0');\n}\nreturn [{ json: { skip: false, kind: r.kind, full: r.full, number: r.number, command: `docker exec -d cloudcli node /home/node/self-host/autodev/job.js ${args.join(' ')}` } }];\n"
+      },
+      "name": "Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6c",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "name": "Enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "command": "={{ $json.command }}"
+      },
+      "name": "Launch job on cloudcli",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        -200
+      ]
+    },
+    {
+      "parameters": {},
+      "name": "Skipped",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "name": "Every 15 min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "docker exec -d cloudcli node /home/node/self-host/autodev/job.js reconcile review"
+      },
+      "name": "Reconcile",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "GitHub webhook": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Known event?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known event?": {
+      "main": [
+        [
+          {
+            "node": "Repo row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Repo row": {
+      "main": [
+        [
+          {
+            "node": "Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate": {
+      "main": [
+        [
+          {
+            "node": "Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enabled?": {
+      "main": [
+        [
+          {
+            "node": "Launch job on cloudcli",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 15 min": {
+      "main": [
+        [
+          {
+            "node": "Reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 300
+  }
+}

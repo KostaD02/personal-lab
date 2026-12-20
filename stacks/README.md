@@ -70,7 +70,7 @@ Git ignores `.env`, so the real values stay on the server. The guide is [How to 
 - [Code Server](workspace/code-server/docker-compose.yml)
 - [Excalidraw](workspace/excalidraw/docker-compose.yml)
 - [Kan](workspace/kan/docker-compose.yml)
-- [n8n](workspace/n8n/docker-compose.yml) ([readme](workspace/n8n/README.md))
+- [n8n](workspace/n8n/docker-compose.yml) ([readme](workspace/n8n/README.md), [guide](https://konstantinedatunishvili.com/blog/n8n-home-server-setup/))
 - [NoteDiscovery](workspace/notediscovery/docker-compose.yml)
 
 Have fun!
